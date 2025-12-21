@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duality Health Hubs - Youth Health Screening Platform</title>
+    <style>
+        :root {
+            --color-primary: #208080;
+            --color-primary-hover: #1a6666;
+            --color-accent-1: #2da6b2;
+            --color-accent-2: #32b8c6;
+            --color-accent-3: #50d4df;
+            --color-danger: #e0555a;
+            --color-success: #208080;
+            --color-warning: #e68161;
+            --color-bg: #fcfcf9;
+            --color-surface: #ffffff;
+            --color-text: #134252;
+            --color-text-light: #627c7d;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--color-surface);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent-1) 100%);
+            color: white;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: white;
+            color: var(--color-primary);
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        /* Statistics Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            padding: var(--spacing-xl) var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: var(--color-text-light);
+            font-size: 14px;
+        }
+
+        /* 5-Zone Platform Section */
+        .zones-section {
+            padding: var(--spacing-xl) var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .zones-section h2 {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            font-size: 28px;
+            color: var(--color-primary);
+        }
+
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .zone-card {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            border-left: 4px solid var(--color-accent-1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s;
+        }
+
+        .zone-card:nth-child(2) { border-left-color: var(--color-accent-2); }
+        .zone-card:nth-child(3) { border-left-color: var(--color-accent-3); }
+        .zone-card:nth-child(4) { border-left-color: var(--color-warning); }
+        .zone-card:nth-child(5) { border-left-color: var(--color-success); }
+
+        .zone-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .zone-icon {
+            font-size: 32px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .zone-card h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .zone-card p {
+            color: var(--color-text-light);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: var(--spacing-md);
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: var(--spacing-md);
+            cursor: pointer;
+            color: var(--color-text-light);
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: var(--color-surface);
+            padding: var(--spacing-xl);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(32, 128, 128, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .btn {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(32, 128, 128, 0.05);
+        }
+
+        /* Results Section */
+        .results-container {
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-container.show {
+            display: block;
+        }
+
+        .risk-score {
+            background: var(--color-surface);
+            padding: var(--spacing-xl);
+            border-radius: 8px;
+            margin-bottom: var(--spacing-lg);
+            border-left: 4px solid var(--color-warning);
+        }
+
+        .risk-score.low {
+            border-left-color: var(--color-success);
+        }
+
+        .risk-score.high {
+            border-left-color: var(--color-danger);
+        }
+
+        .score-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .recommendations {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .recommendations h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .recommendation-item {
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            background: #f5f5f5;
+            border-left: 3px solid var(--color-accent-1);
+            border-radius: 4px;
+        }
+
+        .wellness-circle {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+        }
+
+        .wellness-circle h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .circle-match {
+            padding: var(--spacing-md);
+            background: var(--color-bg);
+            border-radius: 6px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+            font-size: 14px;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            background: var(--color-bg);
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid #d0d0d0;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .nav-links {
+                gap: var(--spacing-md);
+                font-size: 14px;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">🏥 Duality Health Hubs</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="scrollTo('home')">Home</a></li>
+                <li><a href="#" onclick="scrollTo('about')">Platform</a></li>
+                <li><a href="#" onclick="scrollTo('screening')">Screening</a></li>
+                <li><a href="#" onclick="scrollTo('impact')">Impact</a></li>
+                <li><a href="#" onclick="scrollTo('case-management')">Dashboard</a></li>
+            </ul>
+            <select class="lang-toggle" id="languageSelect" onchange="changeLanguage()">
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+            </select>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 data-en="Integrated Youth Health Screening Platform" data-hi="एकीकृत युवा स्वास्थ्य जांच मंच">Integrated Youth Health Screening Platform</h1>
+        <p data-en="Addressing India's Nutrition & Mental Health Paradoxes" data-hi="भारत के पोषण और मानसिक स्वास्थ्य विरोधाभास को संबोधित करना">Addressing India's Nutrition & Mental Health Paradoxes</p>
+        <button class="hero-cta" onclick="document.getElementById('screening-section').scrollIntoView({behavior:'smooth'})">
+            <span data-en="Start Screening" data-hi="जांच शुरू करें">Start Screening</span>
+        </button>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-number">10,000+</div>
+            <div class="stat-label" data-en="Youth Screened" data-hi="युवा जांच किए गए">Youth Screened</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">1,500+</div>
+            <div class="stat-label" data-en="At-Risk Referred" data-hi="जोखिम में संदर्भित">At-Risk Referred</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100+</div>
+            <div class="stat-label" data-en="Peer Educators" data-hi="सहकर्मी शिक्षक">Peer Educators Trained</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">30%</div>
+            <div class="stat-label" data-en="Stigma Reduction" data-hi="कलंक में कमी">Stigma Reduction</div>
+        </div>
+    </section>
+
+    <!-- 5-Zone Platform -->
+    <section class="zones-section" id="about">
+        <h2 data-en="Our 5-Zone Integrated Platform" data-hi="हमारा 5-ज़ोन एकीकृत मंच">Our 5-Zone Integrated Platform</h2>
+        <div class="zones-grid">
+            <div class="zone-card">
+                <div class="zone-icon">📋</div>
+                <h3 data-en="Dual Screening Hub" data-hi="दोहरी जांच केंद्र">Dual Screening Hub</h3>
+                <p data-en="Simultaneous nutrition & mental health assessment in 30 minutes" data-hi="30 मिनट में एक साथ पोषण और मानसिक स्वास्थ्य मूल्यांकन">Simultaneous nutrition & mental health assessment in 30 minutes</p>
+            </div>
+            <div class="zone-card">
+                <div class="zone-icon">⚖️</div>
+                <h3 data-en="Balance Lab" data-hi="संतुलन प्रयोगशाला">Balance Lab</h3>
+                <p data-en="Food-mood connection teaching & personalized meal planning" data-hi="भोजन-मनोदशा जुड़ाव पढ़ाना और व्यक्तिगत भोजन योजना">Food-mood connection teaching & personalized meal planning</p>
+            </div>
+            <div class="zone-card">
+                <div class="zone-icon">👥</div>
+                <h3 data-en="Wellness Circle" data-hi="कल्याण मंडल">Wellness Circle</h3>
+                <p data-en="Peer support groups & Tele-MANAS crisis hotline integration" data-hi="साथी समर्थन समूह और टेली-मानस संकट हॉटलाइन एकीकरण">Peer support groups & Tele-MANAS crisis hotline integration</p>
+            </div>
+            <div class="zone-card">
+                <div class="zone-icon">💻</div>
+                <h3 data-en="Digital Kiosk" data-hi="डिजिटल कियोस्क">Digital Kiosk</h3>
+                <p data-en="Health literacy chatbots in local languages with offline support" data-hi="स्थानीय भाषाओं में स्वास्थ्य साक्षरता चैटबॉट">Health literacy chatbots in local languages</p>
+            </div>
+            <div class="zone-card">
+                <div class="zone-icon">🤝</div>
+                <h3 data-en="Community Action" data-hi="सामुदायिक कार्रवाई">Community Action</h3>
+                <p data-en="100+ peer educators trained with livelihood pathways" data-hi="100+ सहकर्मी शिक्षकों को आजीविका पथ के साथ प्रशिक्षित किया गया">100+ peer educators trained with livelihood pathways</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Screening Section -->
+    <section class="container" id="screening-section" style="padding: var(--spacing-xl) var(--spacing-lg); margin-top: var(--spacing-xl);">
+        <h2 style="text-align: center; color: var(--color-primary); margin-bottom: var(--spacing-xl);" data-en="Youth Health Screening" data-hi="युवा स्वास्थ्य जांच">Youth Health Screening</h2>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('nutrition', this)" data-en="Nutrition Assessment" data-hi="पोषण मूल्यांकन">
+                <span data-en="Nutrition Assessment" data-hi="पोषण मूल्यांकन">Nutrition Assessment</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('mental', this)" data-en="Mental Health (WHO-5)" data-hi="मानसिक स्वास्थ्य (WHO-5)">
+                <span data-en="Mental Health (WHO-5)" data-hi="मानसिक स्वास्थ्य">Mental Health (WHO-5)</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('results', this)" data-en="Your Results" data-hi="आपके परिणाम">
+                <span data-en="Your Results" data-hi="आपके परिणाम">Your Results</span>
+            </button>
+        </div>
+
+        <!-- Nutrition Tab -->
+        <div id="nutrition" class="tab-content active">
+            <div class="form-section">
+                <h3 data-en="Step 1: Nutrition Assessment" data-hi="चरण 1: पोषण मूल्यांकन">Step 1: Nutrition Assessment</h3>
+                
+                <div class="form-group">
+                    <label data-en="Name" data-hi="नाम">Name *</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Age" data-hi="आयु">Age (15-35) *</label>
+                        <input type="number" id="age" min="15" max="35" placeholder="18">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Height (cm)" data-hi="ऊंचाई (सेमी)">Height (cm) *</label>
+                        <input type="number" id="height" placeholder="170">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Weight (kg)" data-hi="वजन (किग्रा)">Weight (kg) *</label>
+                        <input type="number" id="weight" placeholder="65">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Meals per day" data-hi="प्रति दिन भोजन">Meals per day (1-3) *</label>
+                    <input type="number" id="meals" min="1" max="3" placeholder="2">
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Eating pattern" data-hi="खाने की आदत">Eating Pattern *</label>
+                    <select id="eatingPattern">
+                        <option value="">Select...</option>
+                        <option data-en="Regular meals" data-hi="नियमित भोजन" value="regular">Regular meals</option>
+                        <option data-en="Irregular meals" data-hi="अनियमित भोजन" value="irregular">Irregular meals</option>
+                        <option data-en="Skipping meals" data-hi="भोजन छोड़ना" value="skipping">Skipping meals</option>
+                        <option data-en="Overeating" data-hi="अधिक खाना" value="overeating">Overeating</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Dietary supplements intake" data-hi="आहार पूरक">Do you take dietary supplements? *</label>
+                    <select id="supplements">
+                        <option value="">Select...</option>
+                        <option data-en="Yes" data-hi="हां" value="yes">Yes</option>
+                        <option data-en="No" data-hi="नहीं" value="no">No</option>
+                        <option data-en="Unsure" data-hi="अनिश्चित" value="unsure">Unsure</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="switchTab('mental', null)" data-en="Next: Mental Health Assessment →" data-hi="अगला: मानसिक स्वास्थ्य मूल्यांकन →">Next: Mental Health Assessment →</button>
+            </div>
+        </div>
+
+        <!-- Mental Health Tab -->
+        <div id="mental" class="tab-content">
+            <div class="form-section">
+                <h3 data-en="Step 2: WHO-5 Mental Health Assessment" data-hi="चरण 2: WHO-5 मानसिक स्वास्थ्य मूल्यांकन">Step 2: WHO-5 Mental Health Assessment</h3>
+                <p style="color: var(--color-text-light); margin-bottom: var(--spacing-lg);" data-en="Rate your feelings over the last 2 weeks (0=Never, 4=Always)" data-hi="पिछले 2 हफ्तों में अपनी भावनाओं को दर्जा दें">Rate your feelings over the last 2 weeks (0=Never, 4=Always)</p>
+
+                <div class="form-group">
+                    <label data-en="I have felt cheerful and in good spirits" data-hi="मैं खुश और अच्छे मनोदशा में महसूस किया">I have felt cheerful and in good spirits *</label>
+                    <select id="q1">
+                        <option value="">Select...</option>
+                        <option value="0">0 - Never</option>
+                        <option value="1">1 - Some of the time</option>
+                        <option value="2">2 - More than half the time</option>
+                        <option value="3">3 - Most of the time</option>
+                        <option value="4">4 - All of the time</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="I have felt calm and relaxed" data-hi="मैं शांत और आराम से महसूस किया">I have felt calm and relaxed *</label>
+                    <select id="q2">
+                        <option value="">Select...</option>
+                        <option value="0">0 - Never</option>
+                        <option value="1">1 - Some of the time</option>
+                        <option value="2">2 - More than half the time</option>
+                        <option value="3">3 - Most of the time</option>
+                        <option value="4">4 - All of the time</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="I have felt active and vigorous" data-hi="मैं सक्रिय और मजबूत महसूस किया">I have felt active and vigorous *</label>
+                    <select id="q3">
+                        <option value="">Select...</option>
+                        <option value="0">0 - Never</option>
+                        <option value="1">1 - Some of the time</option>
+                        <option value="2">2 - More than half the time</option>
+                        <option value="3">3 - Most of the time</option>
+                        <option value="4">4 - All of the time</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="I woke up feeling fresh and rested" data-hi="मैं ताजा और विश्राम महसूस करके जागा">I woke up feeling fresh and rested *</label>
+                    <select id="q4">
+                        <option value="">Select...</option>
+                        <option value="0">0 - Never</option>
+                        <option value="1">1 - Some of the time</option>
+                        <option value="2">2 - More than half the time</option>
+                        <option value="3">3 - Most of the time</option>
+                        <option value="4">4 - All of the time</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="My daily life has been filled with things that interest me" data-hi="मेरे दैनिक जीवन में ऐसी चीजें हैं जो मेरी रुचि रखती हैं">My daily life has been filled with things that interest me *</label>
+                    <select id="q5">
+                        <option value="">Select...</option>
+                        <option value="0">0 - Never</option>
+                        <option value="1">1 - Some of the time</option>
+                        <option value="2">2 - More than half the time</option>
+                        <option value="3">3 - Most of the time</option>
+                        <option value="4">4 - All of the time</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="calculateResults()" data-en="Submit & View Results →" data-hi="सबमिट करें और परिणाम देखें →">Submit & View Results →</button>
+            </div>
+        </div>
+
+        <!-- Results Tab -->
+        <div id="results" class="tab-content">
+            <div class="results-container" id="resultsContainer">
+                <div class="risk-score" id="riskScore">
+                    <div data-en="Overall Health Balance Score" data-hi="समग्र स्वास्थ्य संतुलन स्कोर">Overall Health Balance Score</div>
+                    <div class="score-value" id="scoreValue">-</div>
+                </div>
+
+                <div class="recommendations" id="recommendationsContainer">
+                    <h3 data-en="Personalized Recommendations" data-hi="व्यक्तिगत सिफारिशें">Personalized Recommendations</h3>
+                    <div id="recommendationsList"></div>
+                </div>
+
+                <div class="wellness-circle" id="wellnessContainer">
+                    <h3 data-en="Recommended Wellness Circles" data-hi="अनुशंसित कल्याण मंडल">Recommended Wellness Circles</h3>
+                    <div id="wellnessList"></div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg);">
+                    <button class="btn" onclick="resetForm()" data-en="Start New Assessment" data-hi="नई मूल्यांकन शुरू करें">Start New Assessment</button>
+                    <button class="btn btn-secondary" onclick="connectWithPeerEducator()" data-en="Connect with Peer Educator" data-hi="सहकर्मी शिक्षक से जुड़ें">Connect with Peer Educator</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Management Dashboard -->
+    <section class="container" id="case-management" style="padding: var(--spacing-xl) var(--spacing-lg); margin-top: var(--spacing-xl);">
+        <h2 style="text-align: center; color: var(--color-primary); margin-bottom: var(--spacing-xl);" data-en="Case Management Dashboard" data-hi="केस प्रबंधन डैशबोर्ड">Case Management Dashboard</h2>
+        
+        <div class="tabs" style="margin-bottom: var(--spacing-lg);">
+            <button class="tab-btn active" onclick="switchCaseTab('cases', this)" data-en="My Cases" data-hi="मेरे मामले">My Cases</button>
+            <button class="tab-btn" onclick="switchCaseTab('appointments', this)" data-en="Appointments" data-hi="नियुक्तियां">Appointments</button>
+            <button class="tab-btn" onclick="switchCaseTab('asha', this)" data-en="ASHA Assignment" data-hi="आशा असाइनमेंट">ASHA Assignment</button>
+            <button class="tab-btn" onclick="switchCaseTab('sms', this)" data-en="SMS Follow-ups" data-hi="SMS अनुवर्ती">SMS Follow-ups</button>
+        </div>
+
+        <!-- Cases Tab -->
+        <div id="cases" class="tab-content active" style="display: block;">
+            <div class="form-section">
+                <h3 data-en="Track Your Health Journey" data-hi="अपनी स्वास्थ्य यात्रा को ट्रैक करें">Track Your Health Journey</h3>
+                <div id="casesList" style="display: grid; gap: var(--spacing-lg);"></div>
+                <p id="noCases" style="text-align: center; color: var(--color-text-light); padding: var(--spacing-lg);" data-en="No cases yet. Complete a screening to start tracking" data-hi="अभी कोई मामले नहीं। ट्रैकिंग शुरू करने के लिए स्क्रीनिंग पूरी करें">No cases yet. Complete a screening to start tracking</p>
+            </div>
+        </div>
+
+        <!-- Appointments Tab -->
+        <div id="appointments" class="tab-content">
+            <div class="form-section">
+                <h3 data-en="Book Your Appointment" data-hi="अपनी नियुक्ति बुक करें">Book Your Appointment</h3>
+                
+                <div class="form-group">
+                    <label data-en="Service Type" data-hi="सेवा प्रकार">Service Type *</label>
+                    <select id="serviceType">
+                        <option value="">Select...</option>
+                        <option data-en="Nutrition Counseling" data-hi="पोषण परामर्श" value="nutrition">Nutrition Counseling</option>
+                        <option data-en="Mental Health Support" data-hi="मानसिक स्वास्थ्य समर्थन" value="mental">Mental Health Support</option>
+                        <option data-en="Follow-up Assessment" data-hi="अनुवर्ती मूल्यांकन" value="followup">Follow-up Assessment</option>
+                        <option data-en="Wellness Circle Session" data-hi="कल्याण मंडल सत्र" value="wellness">Wellness Circle Session</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Preferred Date" data-hi="पसंदीदा तारीख">Preferred Date *</label>
+                        <input type="date" id="appointmentDate">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Preferred Time" data-hi="पसंदीदा समय">Preferred Time *</label>
+                        <input type="time" id="appointmentTime">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Mode of Appointment" data-hi="नियुक्ति का तरीका">Mode of Appointment *</label>
+                    <select id="appointmentMode">
+                        <option data-en="In-Person" data-hi="व्यक्तिगत रूप से" value="inperson">In-Person</option>
+                        <option data-en="Tele-MANAS (Video Call)" data-hi="टेली-मानस (वीडियो कॉल)" value="telemanas">Tele-MANAS (Video Call)</option>
+                        <option data-en="Phone Call" data-hi="फोन कॉल" value="phone">Phone Call</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Additional Notes" data-hi="अतिरिक्त नोट्स">Additional Notes</label>
+                    <textarea id="appointmentNotes" placeholder="Any specific health concerns..." style="resize: vertical;"></textarea>
+                </div>
+
+                <button class="btn" onclick="bookAppointment()" data-en="Book Appointment" data-hi="नियुक्ति बुक करें">Book Appointment</button>
+                <div id="appointmentsList" style="margin-top: var(--spacing-lg);"></div>
+            </div>
+        </div>
+
+        <!-- ASHA Assignment Tab -->
+        <div id="asha" class="tab-content">
+            <div class="form-section">
+                <h3 data-en="Assign ASHA Worker" data-hi="आशा कर्मचारी को असाइन करें">Assign ASHA Worker</h3>
+                
+                <div class="form-group">
+                    <label data-en="Youth Name" data-hi="युवा का नाम">Youth Name *</label>
+                    <input type="text" id="youthName" placeholder="Enter youth name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Youth Mobile" data-hi="युवा मोबाइल">Youth Mobile Number *</label>
+                        <input type="tel" id="youthMobile" placeholder="10-digit mobile">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Risk Level" data-hi="जोखिम स्तर">Risk Level *</label>
+                        <select id="riskLevel">
+                            <option value="">Select...</option>
+                            <option data-en="Low" data-hi="कम" value="low">Low</option>
+                            <option data-en="Moderate" data-hi="मध्यम" value="moderate">Moderate</option>
+                            <option data-en="High" data-hi="उच्च" value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Primary Health Concern" data-hi="प्राथमिक स्वास्थ्य समस्या">Primary Health Concern *</label>
+                    <select id="healthConcern">
+                        <option value="">Select...</option>
+                        <option data-en="Malnutrition" data-hi="कुपोषण" value="malnutrition">Malnutrition</option>
+                        <option data-en="Anxiety/Depression" data-hi="चिंता/अवसाद" value="anxiety">Anxiety/Depression</option>
+                        <option data-en="Overweight/Obesity" data-hi="अधिक वजन/मोटापा" value="overweight">Overweight/Obesity</option>
+                        <option data-en="Sleep Issues" data-hi="नींद की समस्या" value="sleep">Sleep Issues</option>
+                        <option data-en="Substance Abuse Risk" data-hi="पदार्थ दुरुपयोग जोखिम" value="substance">Substance Abuse Risk</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Assign to ASHA Worker" data-hi="आशा कर्मचारी को असाइन करें">Assign to ASHA Worker *</label>
+                    <select id="ashaWorker">
+                        <option value="">Select...</option>
+                        <option value="asha1">Priya Sharma - Village A (Nutrition Expert)</option>
+                        <option value="asha2">Rajani Das - Village B (Mental Health Focus)</option>
+                        <option value="asha3">Sunita Singh - Village C (All-rounder)</option>
+                        <option value="asha4">Geeta Patel - Village D (Youth Engagement)</option>
+                        <option value="asha5">Meera Kumari - Village E (Crisis Intervention)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Intervention Plan" data-hi="हस्तक्षेप योजना">Intervention Plan</label>
+                    <textarea id="interventionPlan" placeholder="Describe the intervention strategy..."></textarea>
+                </div>
+
+                <button class="btn" onclick="assignASHA()" data-en="Assign ASHA Worker" data-hi="आशा कर्मचारी को असाइन करें">Assign ASHA Worker</button>
+                <div id="ashaAssignments" style="margin-top: var(--spacing-lg);"></div>
+            </div>
+        </div>
+
+        <!-- SMS Follow-ups Tab -->
+        <div id="sms" class="tab-content">
+            <div class="form-section">
+                <h3 data-en="SMS Follow-up System" data-hi="SMS अनुवर्ती प्रणाली">SMS Follow-up System</h3>
+                
+                <div class="form-group">
+                    <label data-en="Recipient Mobile Number" data-hi="प्राप्तकर्ता मोबाइल नंबर">Recipient Mobile Number *</label>
+                    <input type="tel" id="smsRecipient" placeholder="10-digit mobile number">
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Message Type" data-hi="संदेश प्रकार">Message Type *</label>
+                    <select id="messageType" onchange="updateSMSTemplate()">
+                        <option value="">Select...</option>
+                        <option data-en="Appointment Reminder" data-hi="नियुक्ति अनुस्मारक" value="reminder">Appointment Reminder</option>
+                        <option data-en="Health Tip" data-hi="स्वास्थ्य सुझाव" value="tip">Health Tip</option>
+                        <option data-en="Medication Reminder" data-hi="दवा अनुस्मारक" value="medication">Medication Reminder</option>
+                        <option data-en="Follow-up Check-in" data-hi="अनुवर्ती जांच" value="checkin">Follow-up Check-in</option>
+                        <option data-en="Crisis Support" data-hi="संकट समर्थन" value="crisis">Crisis Support</option>
+                        <option data-en="Custom Message" data-hi="कस्टम संदेश" value="custom">Custom Message</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Message Content" data-hi="संदेश सामग्री">Message Content *</label>
+                    <textarea id="smsContent" placeholder="Your SMS message..." style="resize: vertical; min-height: 80px;"></textarea>
+                    <small style="color: var(--color-text-light); display: block; margin-top: var(--spacing-sm);" data-en="Character count" data-hi="वर्ण गणना"><span id="charCount">0</span>/160 characters</small>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Schedule Send Time" data-hi="भेजने का समय निर्धारित करें">Schedule Send Time</label>
+                    <input type="datetime-local" id="smsScheduleTime">
+                </div>
+
+                <div style="background: var(--color-bg); padding: var(--spacing-md); border-radius: 6px; margin-bottom: var(--spacing-lg);">
+                    <p style="margin: 0; font-size: 12px; color: var(--color-text-light);" data-en="Quick Templates:" data-hi="त्वरित टेम्पलेट:">Quick Templates:</p>
+                    <button type="button" class="btn btn-secondary" style="margin-top: var(--spacing-sm); font-size: 12px; padding: 6px 12px;" onclick="insertTemplate('Hi {{name}}, your appointment is on {{date}} at {{time}}. Reply CONFIRM.')">Appointment</button>
+                    <button type="button" class="btn btn-secondary" style="margin: var(--spacing-sm) var(--spacing-sm) 0 0; font-size: 12px; padding: 6px 12px;" onclick="insertTemplate('Health tip: Drink 8 glasses of water daily for better hydration and energy levels.')">Health Tip</button>
+                    <button type="button" class="btn btn-secondary" style="margin: var(--spacing-sm) var(--spacing-sm) 0 0; font-size: 12px; padding: 6px 12px;" onclick="insertTemplate('How are you doing? This is your follow-up check. Reply with any health concerns.')">Check-in</button>
+                </div>
+
+                <button class="btn" onclick="sendSMS()" data-en="Send SMS" data-hi="SMS भेजें">Send SMS</button>
+                <div id="smsList" style="margin-top: var(--spacing-lg);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section style="background: var(--color-primary); color: white; padding: var(--spacing-xl) var(--spacing-lg); margin-top: var(--spacing-xl);" id="impact">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: var(--spacing-xl);" data-en="Addressing India's Health Crisis" data-hi="भारत के स्वास्थ्य संकट को संबोधित करना">Addressing India's Health Crisis</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg); text-align: center;">
+                <div>
+                    <div style="font-size: 24px; margin-bottom: var(--spacing-md);">📊</div>
+                    <strong data-en="38% stunted + 21% obese" data-hi="38% कम विकसित + 21% मोटे">38% stunted + 21% obese</strong>
+                    <p style="opacity: 0.9; margin-top: var(--spacing-sm);" data-en="Nutrition Paradox in Same Households" data-hi="समान घरों में पोषण विरोधाभास">Nutrition Paradox in Same Households</p>
+                </div>
+                <div>
+                    <div style="font-size: 24px; margin-bottom: var(--spacing-md);">🧠</div>
+                    <strong data-en="83% aware, 81% ashamed" data-hi="83% जागरूक, 81% शर्मिंदा">83% aware, 81% ashamed</strong>
+                    <p style="opacity: 0.9; margin-top: var(--spacing-sm);" data-en="Mental Health Stigma Crisis" data-hi="मानसिक स्वास्थ्य कलंक संकट">Mental Health Stigma Crisis</p>
+                </div>
+                <div>
+                    <div style="font-size: 24px; margin-bottom: var(--spacing-md);">💻</div>
+                    <strong data-en="63% online wellness" data-hi="63% ऑनलाइन कल्याण">63% seek online wellness</strong>
+                    <p style="opacity: 0.9; margin-top: var(--spacing-sm);" data-en="While developing addictions (10%)" data-hi="जबकि लत विकसित कर रहे हैं">While developing addictions (10%)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p data-en="Duality Health Hubs | Integrated Youth Health Screening Platform | TEAM SAHU | P.K. Roy Memorial College, Dhanbad" data-hi="द्वैत स्वास्थ्य हब | एकीकृत युवा स्वास्थ्य जांच मंच | टीम साहू | पी.के. राय स्मारक कॉलेज, धनबाद">Duality Health Hubs | Integrated Youth Health Screening Platform | TEAM SAHU | P.K. Roy Memorial College, Dhanbad</p>
+        <p style="margin-top: var(--spacing-md);" data-en="Advancing SDG 3: Good Health & Well-being for India's Youth" data-hi="SDG 3 को आगे बढ़ाना: भारत के युवाओं के लिए अच्छा स्वास्थ्य और कल्याण">Advancing SDG 3: Good Health & Well-being for India's Youth</p>
+    </footer>
+
+    <script>
+        // Language system
+        let currentLanguage = 'en';
+        
+        function changeLanguage() {
+            const selector = document.getElementById('languageSelect');
+            currentLanguage = selector.value;
+            updatePageLanguage();
+        }
+
+        function updatePageLanguage() {
+            const elements = document.querySelectorAll('[data-en]');
+            elements.forEach(el => {
+                if (currentLanguage === 'hi' && el.dataset.hi) {
+                    el.textContent = el.dataset.hi;
+                } else if (currentLanguage === 'en') {
+                    el.textContent = el.dataset.en;
+                }
+            });
+        }
+
+        // Tab switching
+        function switchTab(tabName, button) {
+            if (button) {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            }
+            
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'results') {
+                document.getElementById('resultsContainer').classList.add('show');
+            }
+        }
+
+        // Calculate results
+        function calculateResults() {
+            const name = document.getElementById('name').value;
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const meals = parseInt(document.getElementById('meals').value);
+            const eatingPattern = document.getElementById('eatingPattern').value;
+
+            const q1 = parseInt(document.getElementById('q1').value) || 0;
+            const q2 = parseInt(document.getElementById('q2').value) || 0;
+            const q3 = parseInt(document.getElementById('q3').value) || 0;
+            const q4 = parseInt(document.getElementById('q4').value) || 0;
+            const q5 = parseInt(document.getElementById('q5').value) || 0;
+
+            // Validate inputs
+            if (!name || !height || !weight || !meals || !eatingPattern) {
+                alert('Please fill all nutrition fields');
+                return;
+            }
+
+            if ([q1, q2, q3, q4, q5].some(v => v === 0)) {
+                alert('Please answer all mental health questions');
+                return;
+            }
+
+            // Calculate BMI
+            const bmi = weight / ((height / 100) ** 2);
+
+            // Calculate WHO-5 Score
+            const who5Score = (q1 + q2 + q3 + q4 + q5) * 4;
+
+            // Calculate overall score
+            let nutritionScore = 0;
+            if (meals === 3 && eatingPattern === 'regular') nutritionScore = 80;
+            else if (meals >= 2 && (eatingPattern === 'regular' || eatingPattern === 'irregular')) nutritionScore = 60;
+            else nutritionScore = 40;
+
+            if (bmi < 18.5) nutritionScore -= 15;
+            else if (bmi > 25) nutritionScore -= 10;
+
+            const mentalScore = who5Score / 100 * 100;
+            const overallScore = (nutritionScore + mentalScore) / 2;
+
+            // Display results
+            switchTab('results', null);
+            
+            const scoreElement = document.getElementById('scoreValue');
+            const riskScore = document.getElementById('riskScore');
+            
+            scoreElement.textContent = Math.round(overallScore) + '%';
+            
+            if (overallScore >= 70) {
+                riskScore.classList.add('low');
+                riskScore.innerHTML = '<div data-en="Overall Health Balance Score" data-hi="समग्र स्वास्थ्य संतुलन स्कोर">Overall Health Balance Score</div><div class="score-value" style="color: var(--color-success);">' + Math.round(overallScore) + '%</div><div style="color: var(--color-success); margin-top: var(--spacing-sm);" data-en="Excellent - You are maintaining good nutrition and mental health balance" data-hi="उत्कृष्ट - आप अच्छा पोषण और मानसिक स्वास्थ्य संतुलन बनाए रख रहे हैं">Excellent - You are maintaining good nutrition and mental health balance</div>';
+            } else if (overallScore >= 50) {
+                riskScore.innerHTML = '<div data-en="Overall Health Balance Score" data-hi="समग्र स्वास्थ्य संतुलन स्कोर">Overall Health Balance Score</div><div class="score-value">' + Math.round(overallScore) + '%</div><div style="margin-top: var(--spacing-sm);" data-en="Moderate - Some improvements needed in nutrition and mental health practices" data-hi="मध्यम - पोषण और मानसिक स्वास्थ्य प्रथाओं में कुछ सुधार की आवश्यकता है">Moderate - Some improvements needed in nutrition and mental health practices</div>';
+            } else {
+                riskScore.classList.add('high');
+                riskScore.innerHTML = '<div data-en="Overall Health Balance Score" data-hi="समग्र स्वास्थ्य संतुलन स्कोर">Overall Health Balance Score</div><div class="score-value" style="color: var(--color-danger);">' + Math.round(overallScore) + '%</div><div style="color: var(--color-danger); margin-top: var(--spacing-sm);" data-en="At-Risk - Immediate interventions recommended" data-hi="जोखिम में - तुरंत हस्तक्षेप की सिफारिश की जाती है">At-Risk - Immediate interventions recommended</div>';
+            }
+
+            // Generate recommendations
+            const recommendations = [];
+            
+            if (meals < 3) {
+                recommendations.push({
+                    title: currentLanguage === 'en' ? '🍽️ Increase Meal Frequency' : '🍽️ भोजन की आवृत्ति बढ़ाएं',
+                    desc: currentLanguage === 'en' ? 'Try to have 3 regular meals daily to stabilize energy levels' : 'ऊर्जा स्तर को स्थिर करने के लिए दैनिक 3 नियमित भोजन करें'
+                });
+            }
+
+            if (bmi < 18.5) {
+                recommendations.push({
+                    title: currentLanguage === 'en' ? '💪 Nutritional Support' : '💪 पोषण समर्थन',
+                    desc: currentLanguage === 'en' ? 'You are underweight. Consult ICDS program for nutritional support' : 'आप कम वजन हैं। पोषण समर्थन के लिए ICDS कार्यक्रम से परामर्श लें'
+                });
+            }
+
+            if (bmi > 25) {
+                recommendations.push({
+                    title: currentLanguage === 'en' ? '🏃 Physical Activity' : '🏃 शारीरिक गतिविधि',
+                    desc: currentLanguage === 'en' ? 'Increase daily physical activity to 30-60 minutes' : 'दैनिक शारीरिक गतिविधि को 30-60 मिनट तक बढ़ाएं'
+                });
+            }
+
+            if (who5Score < 52) {
+                recommendations.push({
+                    title: currentLanguage === 'en' ? '🧠 Mental Health Support' : '🧠 मानसिक स्वास्थ्य समर्थन',
+                    desc: currentLanguage === 'en' ? 'Contact Tele-MANAS hotline for free mental health counseling' : 'मुफ्त मानसिक स्वास्थ्य परामर्श के लिए टेली-मानस हॉटलाइन से संपर्क करें'
+                });
+            }
+
+            if (eatingPattern === 'skipping') {
+                recommendations.push({
+                    title: currentLanguage === 'en' ? '⏰ Regular Eating Schedule' : '⏰ नियमित खाने का समय',
+                    desc: currentLanguage === 'en' ? 'Never skip meals. Set reminders for consistent meal times' : 'कभी भोजन न छोड़ें। सुसंगत भोजन समय के लिए रिमाइंडर सेट करें'
+                });
+            }
+
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    title: currentLanguage === 'en' ? '✅ Maintain Current Practices' : '✅ वर्तमान प्रथाओं को बनाए रखें',
+                    desc: currentLanguage === 'en' ? 'You are doing great! Continue your healthy habits' : 'आप शानदार कर रहे हैं! अपनी स्वस्थ आदतें जारी रखें'
+                });
+            }
+
+            const recList = document.getElementById('recommendationsList');
+            recList.innerHTML = '';
+            recommendations.forEach(rec => {
+                const item = document.createElement('div');
+                item.className = 'recommendation-item';
+                item.innerHTML = '<strong>' + rec.title + '</strong><p>' + rec.desc + '</p>';
+                recList.appendChild(item);
+            });
+
+            // Wellness circles
+            const wellnessCircles = [
+                {
+                    name: currentLanguage === 'en' ? '🥗 Nutrition Support Group' : '🥗 पोषण समर्थन समूह',
+                    desc: currentLanguage === 'en' ? 'Weekly group discussions on balanced diet & cooking' : 'संतुलित आहार और खाना पकाने पर साप्ताहिक समूह चर्चा'
+                },
+                {
+                    name: currentLanguage === 'en' ? '🧘 Stress Management Circle' : '🧘 तनाव प्रबंधन मंडल',
+                    desc: currentLanguage === 'en' ? 'Meditation, yoga & breathing exercises' : 'ध्यान, योग और श्वास व्यायाम'
+                },
+                {
+                    name: currentLanguage === 'en' ? '💤 Sleep Wellness Group' : '💤 नींद कल्याण समूह',
+                    desc: currentLanguage === 'en' ? 'Tips for better sleep quality & sleep hygiene' : 'बेहतर नींद की गुणवत्ता के लिए सुझाव'
+                },
+                {
+                    name: currentLanguage === 'en' ? '⚽ Physical Activity Club' : '⚽ शारीरिक गतिविधि क्लब',
+                    desc: currentLanguage === 'en' ? 'Group exercises, sports & outdoor activities' : 'समूह व्यायाम, खेल और बाहरी गतिविधियां'
+                }
+            ];
+
+            const wellnessList = document.getElementById('wellnessList');
+            wellnessList.innerHTML = '';
+            wellnessCircles.slice(0, 2).forEach(circle => {
+                const item = document.createElement('div');
+                item.className = 'circle-match';
+                item.innerHTML = '<strong>' + circle.name + '</strong><p>' + circle.desc + '</p>';
+                wellnessList.appendChild(item);
+            });
+
+            updatePageLanguage();
+        }
+
+        // Connect with peer educator
+        function connectWithPeerEducator() {
+            const name = document.getElementById('name').value;
+            alert(currentLanguage === 'en' ? 
+                'Thank you ' + name + '! A peer educator will contact you within 24 hours on WhatsApp.' :
+                'धन्यवाद ' + name + '! एक सहकर्मी शिक्षक 24 घंटों में व्हाट्सएप पर आपसे संपर्क करेगा।');
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('height').value = '';
+            document.getElementById('weight').value = '';
+            document.getElementById('meals').value = '';
+            document.getElementById('eatingPattern').value = '';
+            document.getElementById('supplements').value = '';
+            document.getElementById('q1').value = '';
+            document.getElementById('q2').value = '';
+            document.getElementById('q3').value = '';
+            document.getElementById('q4').value = '';
+            document.getElementById('q5').value = '';
+            
+            switchTab('nutrition', document.querySelectorAll('.tab-btn')[0]);
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                if (idx === 0) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+
+        // Scroll helper
+        function scrollTo(section) {
+            if (section === 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const element = document.getElementById(section);
+                if (element) element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Case Management Functions
+        function switchCaseTab(tabName, button) {
+            if (button) {
+                const tabs = document.querySelectorAll('#case-management .tab-btn');
+                tabs.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            }
+            
+            const contents = document.querySelectorAll('#case-management .tab-content');
+            contents.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Store cases locally
+        let cases = JSON.parse(localStorage.getItem('healthCases')) || [];
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+        let ashaAssignments = JSON.parse(localStorage.getItem('ashaAssignments')) || [];
+        let smsFollowups = JSON.parse(localStorage.getItem('smsFollowups')) || [];
+
+        // Add case when screening completes
+        function addCaseAfterScreening(name, score, riskLevel) {
+            const newCase = {
+                id: Date.now(),
+                name: name,
+                score: score,
+                risk: riskLevel,
+                date: new Date().toLocaleDateString(),
+                status: 'Active'
+            };
+            cases.push(newCase);
+            localStorage.setItem('healthCases', JSON.stringify(cases));
+            displayCases();
+        }
+
+        // Display cases
+        function displayCases() {
+            const casesList = document.getElementById('casesList');
+            casesList.innerHTML = '';
+            
+            if (cases.length === 0) {
+                document.getElementById('noCases').style.display = 'block';
+                return;
+            }
+            document.getElementById('noCases').style.display = 'none';
+
+            cases.forEach(caseItem => {
+                const card = document.createElement('div');
+                card.className = 'zone-card';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4 style="margin: 0 0 var(--spacing-sm) 0; color: var(--color-primary);">${caseItem.name}</h4>
+                            <p style="margin: 0 0 var(--spacing-sm) 0; color: var(--color-text-light);">Date: ${caseItem.date}</p>
+                            <p style="margin: 0; color: var(--color-text-light);">Health Score: <strong style="color: var(--color-primary);">${caseItem.score}%</strong></p>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="display: inline-block; background: ${caseItem.risk === 'High' ? 'var(--color-danger)' : caseItem.risk === 'Moderate' ? 'var(--color-warning)' : 'var(--color-success)'}; color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">${caseItem.risk}</span>
+                        </div>
+                    </div>
+                `;
+                casesList.appendChild(card);
+            });
+        }
+
+        // Book appointment
+        function bookAppointment() {
+            const serviceType = document.getElementById('serviceType').value;
+            const appointmentDate = document.getElementById('appointmentDate').value;
+            const appointmentTime = document.getElementById('appointmentTime').value;
+            const appointmentMode = document.getElementById('appointmentMode').value;
+            const notes = document.getElementById('appointmentNotes').value;
+
+            if (!serviceType || !appointmentDate || !appointmentTime || !appointmentMode) {
+                alert(currentLanguage === 'en' ? 'Please fill all required fields' : 'कृपया सभी आवश्यक क्षेत्र भरें');
+                return;
+            }
+
+            const appointment = {
+                id: Date.now(),
+                service: serviceType,
+                date: appointmentDate,
+                time: appointmentTime,
+                mode: appointmentMode,
+                notes: notes,
+                status: 'Scheduled',
+                bookedOn: new Date().toLocaleDateString()
+            };
+
+            appointments.push(appointment);
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+
+            alert(currentLanguage === 'en' ? 
+                'Appointment booked! Confirmation SMS will be sent to your registered number.' :
+                'नियुक्ति बुक हो गई! पुष्टि SMS आपके पंजीकृत नंबर पर भेजा जाएगा।');
+
+            document.getElementById('serviceType').value = '';
+            document.getElementById('appointmentDate').value = '';
+            document.getElementById('appointmentTime').value = '';
+            document.getElementById('appointmentMode').value = '';
+            document.getElementById('appointmentNotes').value = '';
+
+            displayAppointments();
+        }
+
+        // Display appointments
+        function displayAppointments() {
+            const appointmentsList = document.getElementById('appointmentsList');
+            appointmentsList.innerHTML = '<h4 style="margin-bottom: var(--spacing-md); color: var(--color-primary);">' + 
+                (currentLanguage === 'en' ? 'Scheduled Appointments' : 'निर्धारित नियुक्तियां') + '</h4>';
+
+            if (appointments.length === 0) {
+                appointmentsList.innerHTML += '<p style="color: var(--color-text-light);">' + 
+                    (currentLanguage === 'en' ? 'No appointments booked yet' : 'अभी कोई नियुक्ति बुक नहीं की गई') + '</p>';
+                return;
+            }
+
+            appointments.forEach(apt => {
+                const card = document.createElement('div');
+                card.className = 'zone-card';
+                card.style.marginBottom = 'var(--spacing-md)';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h5 style="margin: 0 0 var(--spacing-sm) 0; color: var(--color-primary);">${apt.service}</h5>
+                            <p style="margin: 0 0 4px 0; font-size: 13px; color: var(--color-text-light);">📅 ${apt.date} at ${apt.time}</p>
+                            <p style="margin: 0 0 4px 0; font-size: 13px; color: var(--color-text-light);">📞 ${apt.mode}</p>
+                            <p style="margin: 0; font-size: 13px; color: var(--color-text-light);">Booked: ${apt.bookedOn}</p>
+                        </div>
+                        <span style="background: var(--color-success); color: white; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;">Scheduled</span>
+                    </div>
+                `;
+                appointmentsList.appendChild(card);
+            });
+        }
+
+        // Assign ASHA
+        function assignASHA() {
+            const youthName = document.getElementById('youthName').value;
+            const youthMobile = document.getElementById('youthMobile').value;
+            const riskLevel = document.getElementById('riskLevel').value;
+            const healthConcern = document.getElementById('healthConcern').value;
+            const ashaWorker = document.getElementById('ashaWorker').value;
+            const interventionPlan = document.getElementById('interventionPlan').value;
+
+            if (!youthName || !youthMobile || !riskLevel || !healthConcern || !ashaWorker) {
+                alert(currentLanguage === 'en' ? 'Please fill all required fields' : 'कृपया सभी आवश्यक क्षेत्र भरें');
+                return;
+            }
+
+            const ashaAssignment = {
+                id: Date.now(),
+                youth: youthName,
+                mobile: youthMobile,
+                risk: riskLevel,
+                concern: healthConcern,
+                asha: ashaWorker,
+                plan: interventionPlan,
+                assignedOn: new Date().toLocaleDateString(),
+                status: 'Active'
+            };
+
+            ashaAssignments.push(ashaAssignment);
+            localStorage.setItem('ashaAssignments', JSON.stringify(ashaAssignments));
+
+            alert(currentLanguage === 'en' ? 
+                'ASHA worker assigned! They will contact the youth within 24 hours.' :
+                'आशा कर्मचारी को असाइन किया गया! वह 24 घंटों में युवा से संपर्क करेंगे।');
+
+            document.getElementById('youthName').value = '';
+            document.getElementById('youthMobile').value = '';
+            document.getElementById('riskLevel').value = '';
+            document.getElementById('healthConcern').value = '';
+            document.getElementById('ashaWorker').value = '';
+            document.getElementById('interventionPlan').value = '';
+
+            displayAshaAssignments();
+        }
+
+        // Display ASHA assignments
+        function displayAshaAssignments() {
+            const ashaList = document.getElementById('ashaAssignments');
+            ashaList.innerHTML = '<h4 style="margin-bottom: var(--spacing-md); color: var(--color-primary);">' + 
+                (currentLanguage === 'en' ? 'Active Assignments' : 'सक्रिय असाइनमेंट') + '</h4>';
+
+            if (ashaAssignments.length === 0) {
+                ashaList.innerHTML += '<p style="color: var(--color-text-light);">' + 
+                    (currentLanguage === 'en' ? 'No assignments yet' : 'अभी कोई असाइनमेंट नहीं') + '</p>';
+                return;
+            }
+
+            ashaAssignments.forEach(assignment => {
+                const card = document.createElement('div');
+                card.className = 'zone-card';
+                card.style.marginBottom = 'var(--spacing-md)';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h5 style="margin: 0 0 var(--spacing-sm) 0; color: var(--color-primary);">${assignment.youth}</h5>
+                            <p style="margin: 0 0 4px 0; font-size: 13px; color: var(--color-text-light);">👤 Assigned to: ${assignment.asha}</p>
+                            <p style="margin: 0 0 4px 0; font-size: 13px; color: var(--color-text-light);">📱 ${assignment.mobile}</p>
+                            <p style="margin: 0; font-size: 13px; color: var(--color-text-light);">Concern: ${assignment.concern}</p>
+                        </div>
+                        <span style="background: ${assignment.risk === 'high' ? 'var(--color-danger)' : assignment.risk === 'moderate' ? 'var(--color-warning)' : 'var(--color-success)'}; color: white; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap;">${assignment.risk.toUpperCase()}</span>
+                    </div>
+                `;
+                ashaList.appendChild(card);
+            });
+        }
+
+        // SMS Functions
+        function updateSMSTemplate() {
+            const messageType = document.getElementById('messageType').value;
+            const content = document.getElementById('smsContent');
+
+            const templates = {
+                reminder: 'Hi, your appointment is scheduled. Please confirm by replying YES.',
+                tip: 'Health Tip: Drink 8 glasses of water daily for optimal hydration and energy.',
+                medication: 'Medication Reminder: Please take your prescribed medication on time.',
+                checkin: 'How are you feeling today? Reply with your health update or concerns.',
+                crisis: 'Feeling overwhelmed? Call Tele-MANAS: 1-9540-30-7532 (Free 24/7 support)',
+                custom: ''
+            };
+
+            content.value = templates[messageType] || '';
+            updateCharCount();
+        }
+
+        // Character counter
+        function updateCharCount() {
+            const content = document.getElementById('smsContent').value;
+            document.getElementById('charCount').textContent = content.length;
+        }
+
+        // Insert template
+        function insertTemplate(text) {
+            const content = document.getElementById('smsContent');
+            content.value = text;
+            updateCharCount();
+        }
+
+        // Send SMS
+        function sendSMS() {
+            const recipient = document.getElementById('smsRecipient').value;
+            const messageType = document.getElementById('messageType').value;
+            const content = document.getElementById('smsContent').value;
+            const scheduleTime = document.getElementById('smsScheduleTime').value;
+
+            if (!recipient || !messageType || !content) {
+                alert(currentLanguage === 'en' ? 'Please fill all required fields' : 'कृपया सभी आवश्यक क्षेत्र भरें');
+                return;
+            }
+
+            if (content.length > 160) {
+                alert(currentLanguage === 'en' ? 'SMS exceeds 160 characters. Please shorten the message.' : 'SMS 160 वर्णों से अधिक है। कृपया संदेश को छोटा करें।');
+                return;
+            }
+
+            const sms = {
+                id: Date.now(),
+                recipient: recipient,
+                type: messageType,
+                content: content,
+                scheduledFor: scheduleTime || 'Immediate',
+                sentOn: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString(),
+                status: scheduleTime ? 'Scheduled' : 'Sent'
+            };
+
+            smsFollowups.push(sms);
+            localStorage.setItem('smsFollowups', JSON.stringify(smsFollowups));
+
+            alert(currentLanguage === 'en' ? 
+                'SMS queued successfully! It will be sent to ' + recipient :
+                'SMS सफलतापूर्वक कतार में डाल दिया गया! यह ' + recipient + ' को भेजा जाएगा');
+
+            document.getElementById('smsRecipient').value = '';
+            document.getElementById('messageType').value = '';
+            document.getElementById('smsContent').value = '';
+            document.getElementById('smsScheduleTime').value = '';
+            document.getElementById('charCount').textContent = '0';
+
+            displaySMSFollowups();
+        }
+
+        // Display SMS followups
+        function displaySMSFollowups() {
+            const smsList = document.getElementById('smsList');
+            smsList.innerHTML = '<h4 style="margin-bottom: var(--spacing-md); color: var(--color-primary);">' + 
+                (currentLanguage === 'en' ? 'SMS Followup Log' : 'SMS अनुवर्ती लॉग') + '</h4>';
+
+            if (smsFollowups.length === 0) {
+                smsList.innerHTML += '<p style="color: var(--color-text-light);">' + 
+                    (currentLanguage === 'en' ? 'No SMS sent yet' : 'अभी कोई SMS नहीं भेजा गया') + '</p>';
+                return;
+            }
+
+            smsFollowups.slice(-5).reverse().forEach(sms => {
+                const card = document.createElement('div');
+                card.className = 'zone-card';
+                card.style.marginBottom = 'var(--spacing-md)';
+                card.innerHTML = `
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
+                            <strong style="color: var(--color-primary);">📱 To: ${sms.recipient}</strong>
+                            <span style="background: ${sms.status === 'Sent' ? 'var(--color-success)' : 'var(--color-warning)'}; color: white; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600;">${sms.status}</span>
+                        </div>
+                        <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-light);">Type: ${sms.type}</p>
+                        <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text); font-style: italic;">"${sms.content}"</p>
+                        <p style="margin: 0; font-size: 12px; color: var(--color-text-light);">Sent: ${sms.sentOn}</p>
+                    </div>
+                `;
+                smsList.appendChild(card);
+            });
+        }
+
+        // Update calculation to add case
+        const originalCalculateResults = calculateResults;
+        calculateResults = function() {
+            originalCalculateResults.call(this);
+            const name = document.getElementById('name').value;
+            const scoreValue = document.getElementById('scoreValue').textContent;
+            const score = parseInt(scoreValue);
+            const riskLevel = score >= 70 ? 'Low' : score >= 50 ? 'Moderate' : 'High';
+            addCaseAfterScreening(name, score, riskLevel);
+        };
+
+        // Initialize
+        updatePageLanguage();
+        displayCases();
+        displayAppointments();
+        displayAshaAssignments();
+        displaySMSFollowups();
+
+        // Add character counter listener
+        document.getElementById('smsContent').addEventListener('input', updateCharCount);
+    </script>
+</body>
+</html>
